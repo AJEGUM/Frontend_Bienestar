@@ -1,0 +1,217 @@
+h2 {
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+/* Formulario */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.fila {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap; /* permite que los campos bajen de línea */
+}
+
+.campo {
+  flex: 1 1 calc(33.333% - 1rem); /* 3 columnas por fila */
+  min-width: 220px; /* evita que se encojan demasiado */
+  display: flex;
+  flex-direction: column;
+}
+
+.campo input,
+.campo select {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 0.6rem;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border: 1px solid #39A900;
+  outline: none;
+}
+
+label {
+  color: #4C525A;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+/* Botón */
+.boton-centrado {
+  display: flex;
+  justify-content: center;
+}
+
+button {
+  padding: 0.8rem 1.5rem;
+  margin-left: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #39A900;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.boton-centrado button:hover {
+  background-color: #2e8303;
+  color: #fff;
+}
+
+/* Contenedor tabla */
+.tabla-contenedor {
+  max-height: 400px;
+  overflow-y: auto;
+  margin-top: 1.5rem;
+  border: 1px solid #ccc;
+  margin-bottom: 2rem;
+  border-radius: 10px;
+}
+
+.mensaje-vacio {
+  text-align: center;
+  padding: 1rem;
+  color: #888;
+  font-weight: bold;
+}
+
+/* Tabla usuarios */
+.tabla-usuarios {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  font-size: 0.95rem;
+}
+
+.tabla-usuarios th {
+  background: linear-gradient(90deg, #39A900);
+  color: white;
+  padding: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tabla-usuarios td {
+  padding: 0.7rem;
+  color: #333;
+}
+
+.tabla-usuarios tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.tabla-usuarios tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.tabla-usuarios tbody tr:hover {
+  background-color: #eef8f0;
+  transition: background-color 0.3s ease;
+}
+
+.tabla-usuarios th,
+.tabla-usuarios td {
+  border: 1px solid #e0e0e0;
+}
+
+.tabla-usuarios td:last-child {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Botones de acciones */
+.btn-habilitar {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+}
+
+.btn-inhabilitar {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+}
+
+.btn-editar {
+  background-color: #FFC107;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .campo {
+    flex: 1 1 calc(50% - 1rem); /* 2 columnas */
+  }
+}
+
+@media (max-width: 768px) {
+  .formulario {
+    width: 95%;
+    padding: 1.2rem;
+  }
+
+  .campo {
+    flex: 1 1 100%; /* 1 columna */
+  }
+
+  button {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+  }
+
+  .tabla-usuarios th,
+  .tabla-usuarios td {
+    font-size: 0.85rem;
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .formulario {
+    padding: 0.8rem;
+  }
+
+  .tabla-contenedor {
+    overflow-x: auto;
+  }
+
+  .tabla-usuarios {
+    font-size: 0.8rem;
+    min-width: 500px;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+}

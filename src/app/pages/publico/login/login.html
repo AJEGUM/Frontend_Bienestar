@@ -1,0 +1,27 @@
+<div class="login-container">
+  <h1 class="titulo">Bienestar te acompaña</h1>
+
+  <form (ngSubmit)="iniciarSesion()" class="login-form">
+    <div class="campo">
+      <input
+        type="text"
+        [(ngModel)]="correo"
+        name="correo"
+        placeholder="Correo"
+        required
+      />
+    </div>
+    <div class="campo">
+      <input
+        type="password"
+        [(ngModel)]="contrasena"
+        name="contrasena"
+        placeholder="Contraseña"
+        required
+      />
+    </div>
+
+    <button type="submit" class="btn">Ingresar</button>
+    <button type="button" [routerLink]="['/formulario']" class="btn btn-secundario">Volver al formulario</button>
+  </form>
+</div>

@@ -1,0 +1,48 @@
+<div class="registro-container">
+  <h1 class="titulo-principal">Bienestar te acompaña</h1>
+
+  <form (ngSubmit)="registrarFormulario(terminos)" class="registro-form">
+    <label>Nombre:</label>
+    <input type="text" name="nombre" [(ngModel)]="nuevoFormulario.nombre" pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{3,100}$" (keypress)="soloLetras($event)" title="Solo letras y espacios" required/>
+
+    <label for="tipo_documento">Tipo de Documento:</label>
+    <select name="tipo_documento_id" [(ngModel)]="nuevoFormulario.tipo_documento_id">
+      <option value="">Seleccionar</option>
+      <option *ngFor="let tipo of tipos" [value]="tipo.id_tipo_documento">
+        {{ tipo.nombre }}
+      </option>
+    </select>
+
+    <label for="numero_documento">Número de Documento:</label>
+    <input type="number" name="numero_documento" [(ngModel)]="nuevoFormulario.numero_documento" title="Numero de documento obligatorio" required/>
+
+    <label for="telefono">Teléfono:</label>
+    <input type="number" name="telefono" [(ngModel)]="nuevoFormulario.telefono" title="Numero de telefono obligatorio" required/>
+
+    <label for="correo">Correo:</label>
+    <input type="email" name="correo" [(ngModel)]="nuevoFormulario.correo" title="Correo electronico obligatorio" required/>    
+
+    <div class="terminos">
+      <input type="checkbox" id="aceptar" name="aceptar" #terminos="ngModel"  ngModel required>
+      <label for="aceptar">
+         <a href="#" (click)="abrirModal($event)">Acepto los términos y condiciones</a>
+      </label>
+    </div>
+
+    <button type="submit" class="btn">Registrar</button>
+    <button type="button" [routerLink]="['/login']" class="btn btn-secundario">Iniciar sesión</button>
+  </form>
+
+  <p class="mensaje-info">Si eres aprendiz, no es necesario iniciar sesión.</p>
+</div>
+
+<!-- Modal -->
+<div class="modal" [class.mostrar]="mostrarModal">
+  <div class="modal-contenido">
+    <span class="cerrar" (click)="cerrarModal()">&times;</span>
+    <h2 class="modal-titulo"><b>Tratamientos de los datos personales</b></h2>
+    <p>
+      De acuerdo con La <strong>Ley 1581 de 2012</strong>, Protección de Datos Personales, el Servicio Nacional de Aprendizaje SENA, se compromete a garantizar la seguridad y protección de los datos personales que se encuentran almacenados en este documento, y les dará el tratamiento correspondiente en cumplimiento de lo establecido legalmente.
+    </p>
+  </div>
+</div>

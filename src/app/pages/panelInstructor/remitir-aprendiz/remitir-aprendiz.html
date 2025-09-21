@@ -1,0 +1,68 @@
+<h2 class="form-title">Remitir Aprendiz</h2>
+<form [formGroup]="remisionForm" class="remision-form">
+  <label class="form-field">
+    <span>Nombre:</span>
+    <input formControlName="nombre" class="form-input">
+  </label>
+
+  <label class="form-field">
+    <span>Tipo documento:</span>
+    <select formControlName="tipo_documento_id" class="form-select">
+      <option [ngValue]="null">Seleccione...</option>
+      <option *ngFor="let tipo of tiposDocumento" [ngValue]="tipo.id_tipo_documento">
+        {{ tipo.nombre }}
+      </option>
+    </select>
+  </label>
+
+  <label class="form-field">
+    <span>Número documento:</span>
+    <input formControlName="numero_documento" class="form-input">
+  </label>
+
+  <label class="form-field">
+    <span>Teléfono Aprendiz:</span>
+    <input formControlName="telefono" class="form-input">
+  </label>
+
+  <label class="form-field">
+    <span>Correo Aprendiz:</span>
+    <input formControlName="correo" class="form-input">
+  </label>
+
+  <!-- 🔹 Cambiado a remitente genérico -->
+  <label class="form-field">
+    <span>Correo remitente:</span>
+    <input formControlName="correoRemitente" class="form-input">
+  </label>
+
+  <label class="form-field">
+    <span>Especialidad:</span>
+    <input formControlName="especialidad" class="form-input">
+  </label>
+
+  <label class="form-field">
+    <span>Ficha:</span>
+    <input formControlName="ficha" class="form-input">
+  </label>
+
+  <!-- 🔹 Cambiado a remitente genérico -->
+  <label class="form-field">
+    <span>Teléfono remitente:</span>
+    <input formControlName="noCelularRemitente" class="form-input">
+  </label>
+
+  <label class="form-field">
+    <span>Origen Reporte:</span>
+    <input formControlName="origenReporte" class="form-input">
+  </label>
+
+  <label class="form-field">
+    <span>Acciones Realizadas:</span>
+    <input formControlName="accionesRealizadas" class="form-input">
+  </label>
+
+  <div class="form-buttons">
+    <button type="button" class="submit-btn" (click)="enviarRemision()">Enviar</button>
+  </div>
+</form>

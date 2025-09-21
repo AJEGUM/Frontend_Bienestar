@@ -1,0 +1,35 @@
+<div class="titulo">
+  <h1>Citas recibidas</h1>
+  <input type="text" placeholder="Buscar por nombre">
+  <span class="leyendas">
+    <span class="leyenda">
+      <span class="punto aprendiz"></span> Citas Instructores
+    </span>
+  </span>
+</div>
+
+<div class="contenedor-cards">
+  <div class="card" *ngFor="let f of formularios" [ngClass]="{ 'aprendiz': f.tipo_usuario === 'aprendiz'}">
+    <h3>{{ f.nombre }}</h3>
+    <p><strong>Número de documento:</strong> {{ f.numero_documento }}</p>
+    <p><strong>Correo:</strong> {{ f.correo }}</p>
+    <p><strong>Teléfono:</strong> {{ f.telefono }}</p>
+    <button class="btn-asignar" (click)="abrirModal(f.id_formulario_cita)">Asignar Profesional</button>
+  </div>
+</div>
+
+<div class="modal-psicologo" *ngIf="modal" (click)="cerrarModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>Asigna un profesional</h2>
+    <div class="seleccion">
+      <select [(ngModel)]="psicologoSeleccionado">
+        <option value="">Seleccionar</option>
+        <option *ngFor="let p of psicologos" [value]="p.id_usuario">{{ p.nombre }}</option>
+      </select>
+    </div>
+    <div class="modal-botones">
+      <button class="btn-modal" (click)="asignarCita()" [disabled]="!psicologoSeleccionado">Aceptar</button>
+      <button class="btn-cerrar" (click)="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+</div>

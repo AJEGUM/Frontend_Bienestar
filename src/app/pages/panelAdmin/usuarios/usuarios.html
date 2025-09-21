@@ -1,0 +1,82 @@
+<div class="contenedor-usuarios">
+  <h2 class="titulo">Usuarios del sistema</h2>
+
+  <form class="formulario" (ngSubmit)="guardarUsuario()">
+    <div class="fila">
+      <div class="campo">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" [(ngModel)]="nuevoUsuario.nombre" required />
+      </div>
+
+      <div class="campo">
+        <label>Cédula:</label>
+        <input type="text" name="numero_documento" [(ngModel)]="nuevoUsuario.numero_documento" required />
+      </div>
+
+      <div class="campo">
+        <label>Correo:</label>
+        <input type="email" name="correo" [(ngModel)]="nuevoUsuario.correo" required />
+      </div>
+    </div>
+
+    <div class="fila">
+      <div class="campo">
+        <label>Contraseña:</label>
+        <input type="password" name="contrasena" [(ngModel)]="nuevoUsuario.contrasena" required />
+      </div>
+
+      <div class="campo">
+        <label>Rol:</label>
+        <select name="rol" [(ngModel)]="nuevoUsuario.rol_id" required>
+          <option value="">Seleccione un rol</option>
+          <option *ngFor="let rol of roles" [value]="rol.id_rol">{{ rol.nombre }}</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label>Contrato:</label>
+        <select name="contrato" [(ngModel)]="nuevoUsuario.contrato_id" required>
+          <option value="">Seleccione contrato</option>
+          <option *ngFor="let contrato of contratos" [value]="contrato.id_contrato">{{ contrato.nombre }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="boton-centrado">
+      <button type="submit">{{ modoEdicion ? 'Actualizar' : 'Registrar' }}</button>
+    </div>
+  </form>
+
+  <div class="tabla-contenedor">
+    <div class="mensaje-vacio" *ngIf="usuarios.length === 0">
+      NO HAY USUARIOS REGISTRADOS EN EL SISTEMA
+    </div>
+
+    <table class="tabla-usuarios" *ngIf="usuarios.length > 0">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Contrato</th>
+          <th>Cédula</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let usuario of usuarios">
+          <td>{{ usuario.nombre }}</td>
+          <td>{{ usuario.correo }}</td>
+          <td>{{ usuario.rol_nombre }}</td>
+          <td>{{ usuario.contrato_nombre }}</td>
+          <td>{{ usuario.numero_documento }}</td>
+          <td>
+            <button class="btn-editar" (click)="editarUsuario(usuario)">Editar</button>
+            <button *ngIf="usuario.estado_id === 1" class="btn-inhabilitar" (click)="inhabilitarUsuario(usuario.id_usuario)">Inhabilitar</button>
+            <button *ngIf="usuario.estado_id === 2" class="btn-habilitar" (click)="habilitarUsuario(usuario.id_usuario)">Habilitar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

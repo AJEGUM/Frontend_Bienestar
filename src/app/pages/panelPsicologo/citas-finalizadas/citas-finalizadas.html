@@ -1,0 +1,38 @@
+<h1>
+  <span>Citas finalizadas</span>
+  <span class="leyendas">
+    <span class="leyenda">
+      <span class="punto concluida"></span> Citas concluidas
+    </span>
+    <span class="leyenda">
+      <span class="punto cancelada"></span> Citas canceladas
+    </span>
+  </span>
+</h1>
+
+<div *ngIf="citas.length === 0">
+  No hay citas finalizadas
+</div>
+
+<div class="contenedor-cards">
+  <div 
+    class="card" 
+    *ngFor="let cita of citas" 
+    [ngClass]="{
+      'concluida': cita.estado.toLowerCase() === 'concluida',
+      'cancelada': cita.estado.toLowerCase() === 'cancelada'
+    }"
+  >
+    <h3>{{ cita.paciente }}</h3>
+    <p><strong>Día:</strong> {{ cita.dia }}</p>
+    <p><strong>Hora:</strong> {{ cita.hora }}</p>
+    <p><strong>Estado:</strong> {{ cita.estado }}</p>
+
+    <ng-container *ngIf="cita.estado.toLowerCase() !== 'cancelada'; else sinRegistro">
+      <button (click)="descargarReporte(cita)">Descargar reporte</button>
+    </ng-container>
+    <ng-template #sinRegistro>
+      <span class="mensaje-sin-reporte">El usuario cancelo, no hay registro</span>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="container">
+  <!-- Botón hamburguesa (solo en móvil) -->
+  <button class="hamburger" (click)="barraLateral()">☰</button>
+
+  <!-- Overlay (solo visible cuando el sidebar está abierto) -->
+  <div 
+    class="overlay" 
+    *ngIf="sidebarAbierto" 
+    (click)="barraLateral()">
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" [class.open]="sidebarAbierto">
+    <div class="usuario-info">
+      <h3>{{ nombre }}</h3>
+      <small>{{ rol }}</small>
+    </div>
+
+    <ul class="menu-links">
+      @if (rol === 'Administrador') {
+        <li><a routerLink="/panelAdmin/usuarios" routerLinkActive="active" (click)="barraLateral()">Usuarios</a></li>
+        <li><a routerLink="/panelAdmin/citas_aprendices" routerLinkActive="active" (click)="barraLateral()">Citas aprendices</a></li>
+        <li><a routerLink="/panelAdmin/citas_instructores" routerLinkActive="active" (click)="barraLateral()">Citas instructores</a></li>
+        <li><a routerLink="/panelAdmin/citas_comite" routerLinkActive="active" (click)="barraLateral()">Citas comite</a></li>
+      }
+
+      @if (rol === 'Psicologo') {
+        <li><a routerLink="/panelPsicologo/citas" routerLinkActive="active" (click)="barraLateral()">Mis Citas</a></li>
+        <li><a routerLink="/panelPsicologo/citas-en-proceso" routerLinkActive="active" (click)="barraLateral()">Citas en proceso</a></li>
+        <li><a routerLink="/panelPsicologo/citasFinalizadas" routerLinkActive="active" (click)="barraLateral()">Citas finalizadas</a></li>
+      }
+
+      @if (rol === 'Instructor') {
+        <li><a routerLink="/panelInstructor/remitirAprendiz" routerLinkActive="active" (click)="barraLateral()">Remitir</a></li>
+        <li><a routerLink="/panelInstructor/panel-citas-enviadas" routerLinkActive="active" (click)="barraLateral()">Enviadas</a></li>
+      }
+
+      @if (rol === 'Comite') {
+        <li><a routerLink="/panelComite/remitir-aprendiz" routerLinkActive="active" (click)="barraLateral()">Remitir</a></li>
+        <li><a routerLink="/panelComite/panel-citas-enviadas" routerLinkActive="active" (click)="barraLateral()">Enviadas</a></li>
+      }
+    </ul>
+
+    <div class="acciones">
+      <button class="cerrar-btn" (click)="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <!-- Contenido -->
+  <main class="contenido">
+    <router-outlet></router-outlet>
+  </main>
+</div>

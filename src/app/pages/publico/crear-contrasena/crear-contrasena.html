@@ -1,0 +1,50 @@
+<div class="crear-contrasena-container">
+  <h2 class="titulo">Crear contraseña</h2>
+
+  <!-- Cargando -->
+  <div *ngIf="cargando" class="cargando">
+    Verificando enlace...
+  </div>
+
+  <!-- Token inválido o usado -->
+  <div *ngIf="!cargando && !tokenValido" class="alerta alerta-error">
+    {{ errorToken || 'Este enlace no es válido, ya fue usado o expiró.' }}
+    <div class="acciones">
+      <a routerLink="/login" class="link-volver">Volver al inicio de sesión</a>
+    </div>
+  </div>
+
+  <!-- Formulario solo si token válido -->
+  <form *ngIf="!cargando && tokenValido" (ngSubmit)="cambiarContrasena()" class="formulario">
+    <div class="form-grupo">
+      <label class="label">Nueva contraseña</label>
+      <input 
+        type="password" 
+        [(ngModel)]="nuevaContrasena" 
+        name="nuevaContrasena" 
+        class="input"
+        required 
+      />
+    </div>
+
+    <div class="form-grupo">
+      <label class="label">Confirmar contraseña</label>
+      <input 
+        type="password" 
+        [(ngModel)]="confirmacion" 
+        name="confirmacion" 
+        class="input"
+        required 
+      />
+    </div>
+
+    <button type="submit" class="btn-guardar">Guardar</button>
+
+    <div *ngIf="mensaje" class="alerta alerta-exito">
+      {{ mensaje }}
+    </div>
+    <div *ngIf="error" class="alerta alerta-error">
+      {{ error }}
+    </div>
+  </form>
+</div>

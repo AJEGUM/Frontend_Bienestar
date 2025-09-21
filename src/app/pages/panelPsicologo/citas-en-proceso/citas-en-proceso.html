@@ -1,0 +1,194 @@
+<div class="encabezado">
+  <h1>Citas en proceso</h1>
+  <div class="leyendas">
+    <span class="leyenda">
+      <span class="punto reprogramada"></span> Citas reprogramadas
+    </span>
+    <span class="leyenda">
+      <span class="punto normal"></span> Citas normales
+    </span>
+  </div>
+</div>
+
+
+<div *ngIf="citas.length === 0">No hay citas en proceso</div>
+
+<div class="contenedor-cards">
+  <div class="card" *ngFor="let cita of citas" [ngClass]="{'reprogramada': cita.estado_id === 2, 'completada': cita.estado_id === 5}">
+    <h3>{{ cita.paciente }} <span *ngIf="cita.estado_id === 2" class="reprogramarEstilo">Reprogramada</span></h3>
+    <p><strong>Número de documento:</strong> {{ cita.numero_documento }}</p>
+    <p><strong>Correo:</strong> {{ cita.correo }}</p>
+    <p><strong>Teléfono:</strong> {{ cita.telefono }}</p>
+    <p><strong>Día:</strong> {{ cita.dia }}</p>
+    <p><strong>Hora:</strong> {{ cita.hora }}</p>
+    <p><strong>Modalidad:</strong> {{ cita.modalidad }}</p>
+
+    <button class="btn-concluir" (click)="abrirModal({id_cita: cita.id_cita})">Concluir cita</button>
+    <button class="btn-reprogramar" (click)="abrirModalReprogramar(cita)">Reprogramar</button>
+
+  </div>
+</div>
+
+
+<!-- Modal Reprogramar -->
+<div class="modalcontenedor" *ngIf="modal === 'reprogramar'" (click)="cerrarModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>Reprogramar cita</h2>
+
+    <!-- Día -->
+    <label for="fecha">Día</label>
+    <input
+      type="date"
+      id="fecha"
+      [min]="fechaActual"
+      [(ngModel)]="dia"
+      (change)="onFechaChange($event)" 
+      onfocus="this.showPicker()"
+    >
+
+    <!-- Hora -->
+    <div *ngIf="horasDisponbles.length > 0">
+      <label for="hora">Hora disponible</label>
+      <select id="hora" [(ngModel)]="hora">
+        <option [ngValue]="null" disabled>Seleccione una hora</option>
+        <option *ngFor="let h of horasDisponbles" [value]="h">{{ formatearHora(h) }}</option>
+      </select>
+    </div>
+
+    <!-- Modalidad -->
+    <div *ngIf="hora">
+      <label for="modalidad">Modalidad</label>
+      <select id="modalidad" [(ngModel)]="modalidad">
+        <option [ngValue]="null" disabled>Seleccione modalidad</option>
+        <option [ngValue]="1">Presencial</option>
+        <option [ngValue]="2">Virtual</option>
+      </select>
+    </div>
+
+    <!-- Justificación -->
+    <div *ngIf="modalidad">
+      <label for="justificacion">Justificación de la reprogramación</label>
+      <textarea
+        id="justificacion" [(ngModel)]="justificacion" rows="3" cols="40" placeholder="Escribe aquí la razón de la reprogramación..."
+      ></textarea>
+    </div>
+
+    <!-- Botones -->
+    <div *ngIf="modalidad">
+      <button (click)="$event.stopPropagation(); reprogramarCita()" class="btn-primary">
+        Confirmar Reprogramación
+      </button>
+      <button (click)="$event.stopPropagation(); cerrarModal()" class="btn-secondary">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="fondo-modal" *ngIf="modal === 'concluir'">
+  <div class="modal">
+    <h2>Detalle de la Cita</h2>
+
+    <ng-container *ngIf="citaSeleccionada; else cargando">
+      <form [formGroup]="reporteForm">
+        <h3>Información de la Cita</h3>
+        <div class="form-grid">
+          <label>Nombre:
+            <input type="text" [value]="citaSeleccionada?.Nombre" readonly>
+          </label>
+          <label>Quién remitió:
+            <input type="text" [value]="citaSeleccionada?.Quien_Remitio || 'N/A'" readonly>
+          </label>
+          <label>Identificación:
+            <input type="text" [value]="citaSeleccionada?.Identificacion" readonly>
+          </label>
+          <label>Ficha:
+            <input type="text" [value]="citaSeleccionada?.Ficha || 'N/A'" readonly>
+          </label>
+          <label>Especialidad:
+            <input type="text" [value]="citaSeleccionada?.Especialidad|| 'N/A'" readonly>
+          </label>
+          <label>Profesional:
+            <input type="text" [value]="citaSeleccionada?.Profesional" readonly>
+          </label>
+          <label>Fecha de atención:
+            <input type="text" [value]="citaSeleccionada?.Fecha_atencion | date:'shortDate'" readonly>
+          </label>
+          <label class="campo-grande">Motivo del encuentro:
+            <textarea readonly class="textarea-grande">{{ citaSeleccionada?.MotivoEncuentro || 'N/A' }}</textarea>
+          </label>
+          <label class="campo-grande">Acciones realizadas:
+            <textarea readonly class="textarea-grande">{{ citaSeleccionada?.AccionesRealizadas || 'N/A' }}</textarea>
+          </label>
+        </div>
+
+        <h3>Reporte Psicológico</h3>
+        <div class="form-grid">
+          <label>Nivel:
+            <select formControlName="nivel">
+              <option value="" disabled selected>Seleccione...</option>
+              <option value="Tco">Tco</option>
+              <option value="Tgo">Tgo</option>
+            </select>
+          </label>
+          <label>Edad:
+            <input formControlName="edad" type="number">
+          </label>
+          <label>Escolaridad:
+            <input formControlName="escolaridad" type="text">
+          </label>
+          <label>Estado civil:
+            <select formControlName="estado_civil">
+              <option value="" disabled selected>Seleccione...</option>
+              <option value="Soltero/a">Soltero/a</option>
+              <option value="Casado/a">Casado/a</option>
+              <option value="Viudo/a">Viudo/a</option>
+              <option value="Divorciado/a">Divorciado/a</option>
+              <option value="Unión marital de hecho (concubinato)">
+                Unión marital de hecho (concubinato)
+              </option>
+              <option value="Separado/a">Separado/a</option>
+            </select>
+          </label>
+          <label>Dirección domicilio:
+            <input formControlName="direccion_domicilio" type="text">
+          </label>
+          <label>Barrio:
+            <input formControlName="barrio" type="text">
+          </label>
+          <label>Ciudad domicilio:
+            <input formControlName="ciudad_domicilio" type="text">
+          </label>
+          <label>Teléfono emergencia:
+            <input formControlName="telefono_emergencia" type="number">
+          </label>
+          <label>Parentesco:
+            <input formControlName="parentesco" type="text">
+          </label>
+          <label class="campo-grande">Familiograma:
+            <textarea formControlName="familiograma"></textarea>
+          </label>
+          <label class="campo-grande">Concepto y recomendaciones:
+            <textarea formControlName="concepto_recomendaciones"></textarea>
+          </label>
+<!-- Solo aparece si la cita es de tipo remisión -->
+          <label class="campo-grande" *ngIf="citaSeleccionada?.tipo === 'remision'">
+            Notificar al instructor:
+            <textarea formControlName="mensaje"></textarea>
+          </label>
+
+
+        </div>
+      </form>
+    </ng-container>
+
+    <ng-template #cargando>
+      <label>Cargando cita...</label>
+    </ng-template>
+
+    <div class="modal-buttons">
+      <button class="btn-secondary" (click)="cancelarConcluirCita()">Cerrar</button>
+      <button class="btn-primary" (click)="concluirCita()">Concluir cita</button>
+    </div>
+  </div>
+</div>

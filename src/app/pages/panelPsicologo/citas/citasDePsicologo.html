@@ -1,0 +1,42 @@
+<h1>Mis citas</h1>
+<div class="contenedor-cards">
+  <div class="card" *ngFor="let cita of citas">
+    <h3>{{ cita.paciente }}</h3>
+    <p><strong>Número de documento:</strong> {{ cita.numero_documento }}</p>
+    <p><strong>Correo:</strong> {{ cita.correo }}</p>
+    <p><strong>Teléfono:</strong> {{ cita.telefono }}</p>
+    <button (click)="abrirModal(cita.id_cita)">Asignar fecha</button>
+  </div>
+</div>
+
+<div class="class-horarios" *ngIf="modal" (click)="cerraModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>Asignar una fecha</h2>
+    <div class="seleccion">
+
+      <label for="fecha">Selecciona un dia:</label>
+      <input type="date" id="fecha" [(ngModel)]="dia" (change)="onFechaChange($event)" [min]="fechaActual">
+      
+    <div *ngIf="horasDisponbles.length > 0">
+      <label for="fecha">Selecciona una hora:</label>
+      <select id="hora" [(ngModel)]="hora">
+        <option [value]="''" disabled selected>Selecciona una hora</option>
+        <option *ngFor="let hora of horasDisponbles" [value]="hora">{{ formatearHora(hora) }}</option>
+      </select>
+
+
+      <label for="modalidad">Selecciona una modalidad</label>
+        <select id="modalidad" [(ngModel)]="modalidad">
+        <option [value]="0" disabled selected>Elige una opción</option>
+        <option *ngFor="let modalidad of modalidades" [value]="modalidad.id_modalidad">{{ modalidad.nombre }}</option>
+      </select>
+
+    </div>
+
+    <div class="modal-botones">
+      <button class="btn-modal" (click)="guardarHorario()">Aceptar</button>
+      <button class="btn-cerrar" (click)="cerraModal()">Cerrar</button>
+    </div>
+
+  </div>
+</div>

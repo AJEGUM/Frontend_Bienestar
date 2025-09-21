@@ -1,0 +1,62 @@
+<div class="titulo">
+  <span>Citas de Instructores</span>
+  <input type="text" placeholder="Buscar..."/>
+</div>
+
+<!-- Guía de colores -->
+<div class="contenedor-cards">
+  <div class="card" 
+       *ngFor="let cita of citas" 
+       [ngClass]="{
+         'sin-cita': cita.estado_id === null,
+         'asignada': cita.estado_id === 1,
+         'reprogramada': cita.estado_id === 2,
+         'concluida': cita.estado_id === 4,
+         'cancelada': cita.estado_id === 3
+       }">
+
+    <div class="card-header">
+      <div class="card-nombre">{{ cita.nombre }}</div>
+      <div class="card-documento">{{ cita.numero_documento }}</div>
+    </div>
+
+    <div class="card-body">
+      <p><strong>Correo:</strong> {{ cita.correo }}</p>
+      <p><strong>Especialidad:</strong> {{ cita.especialidad }}</p>
+      <p><strong>Ficha:</strong> {{ cita.ficha }}</p>
+      <p class="estado-texto">
+        <strong>Estado:</strong>
+        <span *ngIf="cita.estado_id === null" class="estado-sinCita">Sin asignar</span>
+        <span *ngIf="cita.estado_id === 1" class="estado-asignada">Asignada</span>
+        <span *ngIf="cita.estado_id === 2" class="estado-reprogramada">Reprogramada</span>
+        <span *ngIf="cita.estado_id === 4" class="estado-concluida">Concluida</span>
+        <span *ngIf="cita.estado_id === 3" class="estado-cancelada">Cancelada</span>
+      </p>
+
+      <!-- Botón solo cuando está concluida -->
+      <button *ngIf="cita.estado_id === 4" 
+              class="btn-info" 
+              (click)="abrirModal(cita)">
+        Información
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="citas.length === 0" class="sin-citas">
+    No hay citas asociadas al instructor
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="modalAbierto" (click)="cerrarModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>Información del Aprendiz</h2>
+    <p><strong>Nombre:</strong> {{ citaSeleccionada?.nombre }}</p>
+    <p><strong>Correo:</strong> {{ citaSeleccionada?.correo }}</p>
+
+    <h3>Mensaje del Psicólogo</h3>
+    <p class="mensaje">{{ citaSeleccionada?.mensaje || 'Sin mensaje registrado' }}</p>
+
+    <button class="btn-cerrar" (click)="cerrarModal()">Cerrar</button>
+  </div>
+</div>
